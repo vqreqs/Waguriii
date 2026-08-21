@@ -1,0 +1,577 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --text: black;
+    --gradient: linear-gradient(120deg, #FAF9F6, #bde0fe, #cdb4db, #FAF9F6);
+}
+
+.dark {
+    --text: #FAF9F6;
+    --gradient: linear-gradient(120deg,#080b12 0%,#080b12 30%,#05665f 45%,#087d94 55%,#05665f 65%,#080b12 70%,#080b12 100%);
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--gradient);
+    color: var(--text);
+    transition: 0.5s ease-in-out;
+    overflow-x: hidden;
+    background-size: 300% 300%;
+    animation: wagurii 5s ease-in-out infinite alternate;
+}
+
+@keyframes wagurii {
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+.emoji {
+    background-color: black;
+    width: clamp(3rem, 9vw, 6rem);
+    transition: 0.1s ease-in-out;
+    border-radius: clamp(2rem, 7vw, 8rem);
+    padding: clamp(0.3rem, 1vw, 0.5rem);
+    border: 2px solid white;
+    color: white;
+}
+
+.emoji:hover {
+    transform: scale(1.2);
+    background-color: grey;
+}
+
+.emoji:active {
+    background-color: white;
+}
+
+.SLSHS {
+    width: 100%;
+    min-height: clamp(100px, 15vw, 170px);
+
+    background:
+        linear-gradient(to top, rgba(0,0,0,0.3)),
+        url(blue.jpg);
+
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+
+    display: flex;
+    align-items: center;
+
+    padding:
+        clamp(10px, 2vw, 20px)
+        clamp(15px, 5vw, 50px);
+
+    gap: clamp(10px, 5vw, 50px);
+}
+
+.logo {
+    width: clamp(55px, 10vw, 120px);
+    height: clamp(55px, 10vw, 120px);
+    object-fit: contain;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1rem, 3.5vw, 3rem);
+    color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-shadow: 5px 5px 8px #000000;
+    line-height: 1.2;
+}
+
+.top-background {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background-color: #051650;
+    padding: clamp(6px, 1vw, 10px);
+    box-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.7);
+}
+
+.dropdown {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(3px, 2vw, 40px);
+    flex-wrap: wrap;
+}
+
+.item {
+    position: relative;
+}
+
+.dropdown button {
+    background-color: #051650;
+    color: white;
+
+    padding:
+        clamp(6px, 1vw, 10px)
+        clamp(6px, 1.5vw, 15px);
+
+    border: none;
+    cursor: pointer;
+
+    font-family:
+        'Franklin Gothic Medium',
+        'Arial Narrow',
+        Arial,
+        sans-serif;
+
+    font-size: clamp(0.65rem, 1.4vw, 1.25rem);
+
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.dropdown button a {
+    color: white;
+    text-decoration: none;
+}
+
+.dropdown button a:visited {
+    color: white;
+}
+
+.dropdown button a:hover {
+    color: white;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+.content {
+    display: none;
+
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    min-width: clamp(120px, 15vw, 180px);
+
+    background-color: #f5f5f5;
+
+    box-shadow:
+        0 0 10px 4px rgba(0, 0, 0, 0.3);
+
+    z-index: 100;
+}
+
+.content a {
+    display: block;
+    color: black;
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: clamp(0.8rem, 1vw, 1rem);
+}
+
+.content a:hover {
+    background-color: lightgray;
+}
+
+.item:hover .content {
+    display: block;
+}
+
+.item button {
+    transition: 0.2s ease-in-out;
+}
+
+.item:hover button {
+    transform: scale(1.1);
+
+    background:
+        linear-gradient(
+            to right,
+            #72C6EF,
+            #004E8F,
+            #72C6EF
+        );
+
+    background-size: 200% 100%;
+
+    animation:
+        waguri 1s
+        infinite alternate
+        ease-in-out;
+}
+
+.light {
+    cursor: pointer;
+}
+
+@keyframes waguri {
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 200% 50%;
+    }
+}
+
+.title {
+    text-shadow: 2px 2px 4px #000000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    font-size: clamp(2.5rem, 6vw, 6rem);
+
+    font-family:
+        'Franklin Gothic Medium',
+        'Arial Narrow',
+        Arial,
+        sans-serif;
+
+    margin:
+        clamp(25px, 5vw, 60px)
+        10px;
+
+    line-height: 1.1;
+
+    animation:
+        wel 1.5s
+        ease-in-out;
+}
+
+@keyframes wel {
+    from {
+        opacity: 0;
+        transform:
+            translateY(30px)
+            scale(0.8);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+        filter: blur(0);
+    }
+}
+
+.contact-form {
+    width: clamp(85%, 80%, 1000px);
+    margin:
+        clamp(20px, 5vw, 50px)
+        auto;
+
+    text-align: left;
+}
+
+.contact-form form {
+    width: 100%;
+}
+
+.contact-form label {
+    display: block;
+
+    font-size: clamp(1rem, 2vw, 2rem);
+
+    margin:
+        clamp(10px, 2vw, 20px)
+        0
+        5px;
+
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    display: block;
+
+    width: 100%;
+
+    padding:
+        clamp(10px, 2vw, 18px);
+
+    margin:
+        0 0
+        clamp(15px, 2vw, 25px);
+
+    border:
+        1px solid #aaa;
+
+    border-radius: 8px;
+
+    font-size:
+        clamp(0.9rem, 1.5vw, 1.25rem);
+
+    font-family: Arial, sans-serif;
+
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border: 2px solid #051650;
+}
+
+.contact-form textarea {
+    height: clamp(150px, 20vw, 250px);
+    resize: vertical;
+}
+
+.contact-form .sub {
+    display: block;
+
+    margin: 10px auto;
+
+    padding:
+        clamp(10px, 1.5vw, 15px)
+        clamp(25px, 4vw, 40px);
+
+    background-color: #051650;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-size:
+        clamp(0.9rem, 1.5vw, 1.125rem);
+
+    cursor: pointer;
+
+    transition: 0.1s ease-in-out;
+}
+
+.sub:hover {
+    background-color:purple;
+    transform: scale(1.1);
+}
+
+.sub:active {
+    background-color:#cdb4db;
+}
+
+hr {
+    width: 90%;
+
+    margin:
+        clamp(30px, 5vw, 60px)
+        auto;
+
+    border: 0;
+    border-top: 2px solid #051650;
+}
+
+.map {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    margin-bottom:
+        clamp(40px, 7vw, 70px);
+}
+
+.googlemap {
+    display: block;
+
+    width: 90%;
+    max-width: 800px;
+
+    height: clamp(250px, 45vw, 450px);
+
+    border: 0;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 15px 5px
+        rgba(5, 22, 80, 0.5);
+}
+
+.maps-button {
+    width: fit-content;
+
+    margin-top: 15px;
+
+    padding:
+        clamp(10px, 1.5vw, 15px)
+        clamp(20px, 3vw, 30px);
+
+    background-color: #051650;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 10px;
+
+    font-size:
+        clamp(0.8rem, 1.5vw, 1rem);
+
+    font-weight: bold;
+
+    transition: 0.1s ease-in-out;
+}
+
+.maps-button:hover {
+    background-color: rgb(113, 1, 240);
+    transform: scale(1.1);
+}
+
+.maps-button:active {
+    background-color:#72C6EF;
+}
+
+
+.fb {
+    width: 100%;
+    text-align: center;
+}
+
+.fb-link {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: clamp(120px, 20vw, 200px);
+    height: clamp(120px, 20vw, 200px);
+
+    margin:
+        0 auto
+        clamp(80px, 15vw, 200px);
+
+    transition: 0.3s linear;
+}
+
+.fb-link:hover {
+    background-color: #72C6EF;
+
+    transform: scale(1.1);
+
+    border-radius: 50%;
+}
+
+.kaoruko {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+html::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #051650;
+
+    z-index: 9999;
+
+    animation:
+        openCurtain 1.3s
+        ease-in-out
+        forwards;
+}
+
+@keyframes openCurtain {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+.KAORUKO {
+    width: 100%;
+    min-height: clamp(12rem, 25vw, 20rem);
+    background: #20263e;
+    padding: clamp(1rem, 2vw, 2rem);
+    
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(1rem, 2vw, 1rem);
+    flex-wrap: wrap;
+}
+
+.footer-col {
+    flex: 1 1 0;
+}
+
+.footer-col h5 {
+    margin-bottom: clamp(1rem, 2vw, 2rem);
+    font-size: clamp(1rem, 3vw, 3rem);
+    color: #f1bc0d;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: clamp(2rem, 8vh, 6rem);
+}
+
+.footer-col li {
+    margin-bottom: clamp(0.5rem, 1vw, 1rem);
+}
+
+.footer-col a {
+    color: white;
+    text-decoration: none;
+    font-size: clamp(0.8rem, 2vw, 1.7rem);
+    transition: 0.1s ease-in-out;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.footer-col a:hover {
+    color:#72C6EF;
+}
+
+.links a {
+    font-size: clamp(2.5rem, 5vw, 7rem);
+}
+
+.links {
+    transition: 0.3s ease-in-out;
+}
+
+.links:hover {
+    transform: scale(1.1);
+    transform: translateY(-0.5rem);
+}
+
+.logo2 {
+    width: clamp(9rem, 10vw, 18rem);
+    height: clamp(9rem, 10vw, 18rem);
+    background-color: #f5f5f5;
+    object-fit: contain;
+    border-radius: 100%;
+    margin-top: clamp(1rem, 5vw, 3rem);
+}

@@ -1,0 +1,465 @@
+* {
+    box-sizing: border-box;
+}
+
+.SLSHS {
+    width: 100%;
+    min-height: clamp(100px, 15vw, 170px);
+
+    background:
+        linear-gradient(to top, rgba(0,0,0,0.3)),
+        url(blue.jpg);
+
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+
+    display: flex;
+    align-items: center;
+
+    padding:
+        clamp(10px, 2vw, 20px)
+        clamp(15px, 5vw, 50px);
+
+    gap: clamp(10px, 5vw, 50px);
+}
+
+.logo {
+    width: clamp(55px, 10vw, 120px);
+    height: clamp(55px, 10vw, 120px);
+    object-fit: contain;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1rem, 3.5vw, 3rem);
+    color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-shadow: 5px 5px 8px #000000;
+    line-height: 1.2;
+}
+
+.top-background {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background-color: #051650;
+    padding: clamp(6px, 1vw, 10px);
+    box-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.7);
+}
+
+.dropdown {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(3px, 2vw, 40px);
+    flex-wrap: wrap;
+}
+
+.item {
+    position: relative;
+}
+
+.dropdown button {
+    background-color: #051650;
+    color: white;
+
+    padding:
+        clamp(6px, 1vw, 10px)
+        clamp(6px, 1.5vw, 15px);
+
+    border: none;
+    cursor: pointer;
+
+    font-family:
+        'Franklin Gothic Medium',
+        'Arial Narrow',
+        Arial,
+        sans-serif;
+
+    font-size: clamp(0.65rem, 1.4vw, 1.25rem);
+
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.dropdown button a {
+    color: white;
+    text-decoration: none;
+}
+
+.dropdown button a:visited {
+    color: white;
+}
+
+.dropdown button a:hover {
+    color: white;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+.content {
+    display: none;
+
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    min-width: clamp(120px, 15vw, 180px);
+
+    background-color: #f5f5f5;
+
+    box-shadow:
+        0 0 10px 4px rgba(0, 0, 0, 0.3);
+
+    z-index: 100;
+}
+
+.content a {
+    display: block;
+
+    color: black;
+    text-decoration: none;
+
+    padding: 10px 15px;
+
+    font-size: clamp(0.8rem, 1vw, 1rem);
+}
+
+.content a:hover {
+    background-color: lightgray;
+}
+
+.item:hover .content {
+    display: block;
+}
+
+.item button {
+    transition: 0.2s ease-in-out;
+}
+
+.item:hover button {
+    transform: scale(1.1);
+
+    background:
+        linear-gradient(
+            to right,
+            #72C6EF,
+            #004E8F,
+            #72C6EF
+        );
+
+    background-size: 200% 100%;
+
+    animation:
+        waguri 1s
+        infinite alternate
+        ease-in-out;
+}
+
+.light {
+    cursor: pointer;
+}
+
+@keyframes waguri {
+
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 200% 50%;
+    }
+
+}
+
+.title {
+    text-shadow: 2px 2px 4px #000000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    font-size: clamp(2.5rem, 6vw, 6rem);
+
+    font-family:
+        'Franklin Gothic Medium',
+        'Arial Narrow',
+        Arial,
+        sans-serif;
+
+    margin:
+        clamp(25px, 5vw, 60px)
+        10px;
+
+    animation:
+        wel 1.5s
+        ease-in-out;
+}
+
+@keyframes wel {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(30px)
+            scale(0.8);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+        filter: blur(0);
+    }
+
+}
+
+.enrollment-box {
+    position: relative;
+
+    margin:
+        clamp(15px, 3vw, 30px)
+        auto;
+
+    width: clamp(85%, 90%, 1000px);
+
+    padding:
+        clamp(15px, 3vw, 30px);
+
+    background-color: white;
+
+    border: 2px solid #051650;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    color: #051650;
+
+    box-shadow:
+        0 0 10px 4px rgba(0,0,0,0.7);
+
+    animation:
+        appear linear both;
+
+    animation-timeline: view();
+
+    animation-range:
+        entry 0%
+        cover 30%;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+.enrollment-box h2 {
+    font-size: clamp(1.5rem, 4vw, 3.75rem);
+
+    font-family:
+        Georgia,
+        'Times New Roman',
+        Times,
+        serif;
+
+    margin:
+        0 0
+        clamp(10px, 2vw, 20px)
+        0;
+
+    line-height: 1.2;
+}
+
+.enrollment-box p {
+    font-size: clamp(1rem, 2.5vw, 2.5rem);
+
+    font-family:
+        'Segoe UI',
+        Tahoma,
+        Geneva,
+        Verdana,
+        sans-serif;
+
+    font-weight: bold;
+
+    text-shadow:
+        2px 1px 2px black;
+
+    line-height: 1.5;
+
+    margin:
+        clamp(8px, 1.5vw, 15px)
+        0;
+}
+
+html::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #051650;
+
+    z-index: 9999;
+
+    animation:
+        openCurtain 1.3s
+        ease-in-out
+        forwards;
+}
+
+@keyframes openCurtain {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+
+}
+
+:root {
+    --text: black;
+    --gradient: linear-gradient(120deg, #FAF9F6, #bde0fe, #cdb4db, #FAF9F6);
+}
+
+.dark {
+    --text: #FAF9F6;
+    --gradient: linear-gradient(120deg,#080b12 0%,#080b12 30%,#05665f 45%,#087d94 55%,#05665f 65%,#080b12 70%,#080b12 100%);
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--gradient);
+    color: var(--text);
+    transition: 0.5s ease-in-out;
+    overflow-x: hidden;
+    background-size: 300% 300%;
+    animation: wagurii 5s ease-in-out infinite alternate;
+}
+
+@keyframes wagurii {
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+.emoji {
+    background-color: black;
+    width: clamp(3rem, 9vw, 6rem);
+    transition: 0.1s ease-in-out;
+    border-radius: clamp(2rem, 7vw, 8rem);
+    padding: clamp(0.3rem, 1vw, 0.5rem);
+    border: 2px solid white;
+    color: white;
+}
+
+.emoji:hover {
+    transform: scale(1.2);
+    background-color: grey;
+}
+
+.emoji:active {
+    background-color: white;
+}
+
+.KAORUKO {
+    width: 100%;
+    min-height: clamp(12rem, 25vw, 20rem);
+    background: #20263e;
+    padding: clamp(1rem, 2vw, 2rem);
+    
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(1rem, 2vw, 1rem);
+    flex-wrap: wrap;
+}
+
+.footer-col {
+    flex: 1 1 0;
+}
+
+.footer-col h5 {
+    margin-bottom: clamp(1rem, 2vw, 2rem);
+    font-size: clamp(1rem, 3vw, 3rem);
+    color: #f1bc0d;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: clamp(2rem, 8vh, 6rem);
+}
+
+.footer-col li {
+    margin-bottom: clamp(0.5rem, 1vw, 1rem);
+}
+
+.footer-col a {
+    color: white;
+    text-decoration: none;
+    font-size: clamp(0.8rem, 2vw, 1.7rem);
+    transition: 0.1s ease-in-out;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.footer-col a:hover {
+    color:#72C6EF;
+}
+
+.links a {
+    font-size: clamp(2.5rem, 5vw, 7rem);
+}
+
+.links {
+    transition: 0.3s ease-in-out;
+}
+
+.links:hover {
+    transform: scale(1.1);
+    transform: translateY(-0.5rem);
+}
+
+.logo2 {
+    width: clamp(9rem, 10vw, 18rem);
+    height: clamp(9rem, 10vw, 18rem);
+    background-color: #f5f5f5;
+    object-fit: contain;
+    border-radius: 100%;
+    margin-top: clamp(1rem, 5vw, 3rem);
+}
